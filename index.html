@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>zerofd — Systems &amp; Tooling</title>
-  <meta name="description" content="Deterministic Python, Go, and edge JS systems built in London, UK.">
+  <title>zerofd</title>
+  <meta name="description" content="Small tools and backend services in Python, Go, and JavaScript. London, UK.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
     <header>
       <h1>zerofd</h1>
-      <p class="lead">Systems, deterministic parsers, and low-dependency automation. London, UK.</p>
+      <p class="lead">Small tools, parsers, and backend services in Python, Go, and JavaScript. London, UK.</p>
       <nav class="links" aria-label="Primary">
         <a href="https://github.com/zerofd">github.com/zerofd</a>
         <a href="https://dockcheck.tier3claims.com">dockcheck.tier3claims.com</a>
@@ -19,18 +19,18 @@
     </header>
 
     <section aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Selected Systems</h2>
+      <h2 id="projects-heading">Projects</h2>
 
       <article class="project">
         <div class="project-head">
-          <span class="project-title">DockCheck</span>
+          <span class="project-title">dockcheck</span>
           <span class="project-links">
             <a href="https://dockcheck.tier3claims.com">live</a>
             <a href="https://github.com/zerofd/dockcheck">source</a>
           </span>
         </div>
-        <p>Deterministic parcel, LTL, and 3PL invoice auditor. Dual Python FastAPI server and zero-dependency Cloudflare Worker JS (141.5 KiB) with cent-exact golden-fixture parity, integer-cent immutable SQLite ledger, multi-tenant auth, and atomic <code>Idempotency-Key</code> replay.</p>
-        <div class="metrics">98,368 rows/s edge JS &middot; 41,630 rows/s Python &middot; cent-exact parity</div>
+        <p>Parcel, LTL, and 3PL carrier invoice auditor. Ships a Python FastAPI server with an append-only integer-cent SQLite ledger and a browser/edge JavaScript port checked against shared golden parity fixtures.</p>
+        <div class="metrics">Python (FastAPI, SQLite), Cloudflare Workers JS</div>
       </article>
 
       <article class="project">
@@ -40,8 +40,8 @@
             <a href="https://github.com/zerofd/wa-agent-bridge">source</a>
           </span>
         </div>
-        <p>Polyglot Go (<code>whatsmeow</code>) and Python stdlib async agent bridge over HTTP. Enforces strict LID self-chat filtering, an anti-echo sent-ID state machine, and shared cross-language JSON contract tests.</p>
-        <div class="metrics">Go + Python stdlib &middot; LID self-chat filter &middot; cross-language contract tests</div>
+        <p>Self-hosted bridge for WhatsApp's "Message Yourself" chat. A Go daemon (<code>whatsmeow</code>) isolates self-chat across JID/LID identities and suppresses outbound echoes; a stdlib Python HTTP server handles replies, gated notifications, and cancellable subprocess tasks.</p>
+        <div class="metrics">Go, Python stdlib, SQLite, shared JSON Schema wire contract</div>
       </article>
 
       <article class="project">
@@ -51,8 +51,19 @@
             <a href="https://github.com/zerofd/llm-router">source</a>
           </span>
         </div>
-        <p>Stdlib-only OpenAI-compatible role router and batch pool using <code>http.client</code> keep-alive pooling. Runs a serial pilot failure-rate gate before fan-out, enforces deterministic output validators and spend caps, and checkpoints to fsynced JSONL.</p>
-        <div class="metrics">14,261 items/s &middot; 3.4 ms zero-call resume &middot; zero external dependencies</div>
+        <p>Stdlib-only router and bulk runner for OpenAI-compatible chat completion APIs. Supports ordered provider fallback chains, a serial pilot failure gate, reply validation retries, spend caps, and fsynced JSONL checkpoints for resumable runs.</p>
+        <div class="metrics">Python stdlib (CLI and library)</div>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <span class="project-title">reddit-rail</span>
+          <span class="project-links">
+            <a href="https://github.com/zerofd/reddit-rail">source</a>
+          </span>
+        </div>
+        <p>Command-line tool and stdio MCP server for searching Reddit and reading full comment trees without credentials. Fans out queries over the Arctic Shift archive and caches posts and comments locally in SQLite.</p>
+        <div class="metrics">Python stdlib, SQLite, stdio MCP</div>
       </article>
 
       <article class="project">
@@ -62,23 +73,23 @@
             <a href="https://github.com/zerofd/tuff-edit">source</a>
           </span>
         </div>
-        <p>Typed Python and <code>ffmpeg</code> video re-cutting pipeline. Extracts cut/onset/drop recipes, tracks subjects via YuNet or saliency fallback, and builds beat-quantised edits with lip-locked speech hooks and 8&times;8 visual deduplication.</p>
-        <div class="metrics">212 tests passing &middot; 0 lint/deslop advisories &middot; strict frozen contracts</div>
+        <p>Video re-cutting pipeline built on Python, OpenCV, and <code>ffmpeg</code>. Extracts cut and beat timing from a reference clip, scores source windows with YuNet face or saliency tracking, splices speech hooks with ASS subtitles, and checks the rendered output.</p>
+        <div class="metrics">Python, OpenCV, ffmpeg</div>
       </article>
     </section>
 
     <section aria-labelledby="notes-heading">
-      <h2 id="notes-heading">Engineering Notes</h2>
+      <h2 id="notes-heading">Technical Notes</h2>
       <ul class="notes">
-        <li><a href="https://github.com/zerofd/dockcheck/blob/main/docs/hard-bugs.md"><code>dockcheck/docs/hard-bugs.md</code></a> &mdash; dual-runtime parity, float-to-cents immutable ledger migration, and <code>Idempotency-Key</code> races.</li>
-        <li><a href="https://github.com/zerofd/llm-router/blob/main/docs/hard-bugs.md"><code>llm-router/docs/hard-bugs.md</code></a> &mdash; thread-safe socket pool reaping, serial pilot gates, and fsynced JSONL recovery.</li>
-        <li><a href="https://github.com/zerofd/tuff-edit/blob/main/docs/hard-bugs.md"><code>tuff-edit/docs/hard-bugs.md</code></a> &mdash; <code>ffmpeg</code> ASS filtergraph escaping, sub-frame beat quantisation, and 64-cell drop deduplication.</li>
-        <li><a href="https://github.com/zerofd/wa-agent-bridge/blob/main/docs/hard-bugs.md"><code>wa-agent-bridge/ARCHITECTURE.md</code></a> &mdash; LID self-chat isolation, anti-echo loop guard, and Go/Python protocol invariants.</li>
+        <li><a href="https://github.com/zerofd/dockcheck/blob/main/docs/ledger-and-parity.md"><code>dockcheck/docs/ledger-and-parity.md</code></a>: integer-cent SQLite triggers, tenant isolation, and Python/JS parity rules.</li>
+        <li><a href="https://github.com/zerofd/wa-agent-bridge#implementation-notes"><code>wa-agent-bridge</code></a>: WhatsApp LID self-chat filtering, pre-send echo suppression, and process-group job cancellation.</li>
+        <li><a href="https://github.com/zerofd/llm-router#design-notes"><code>llm-router</code></a>: cross-thread keep-alive socket reaping and append-only JSONL recovery.</li>
+        <li><a href="https://github.com/zerofd/reddit-rail/blob/main/docs/architecture.md"><code>reddit-rail/docs/architecture.md</code></a>: archive rate-limit pacing, SQLite corpus layout, and MCP stdio wiring.</li>
       </ul>
     </section>
 
     <footer>
-      <p>MIT Licensed &middot; zerofd (2026) &middot; static HTML/CSS, zero JS, zero trackers.</p>
+      <p>MIT Licensed. Static HTML and CSS, no JavaScript, no tracking.</p>
     </footer>
   </main>
 </body>

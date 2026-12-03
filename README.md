@@ -1,12 +1,8 @@
 # zerofd.github.io
 
-Static portfolio for zerofd (`github.com/zerofd`), London, UK.
+Static HTML and CSS index page for [github.com/zerofd](https://github.com/zerofd). No JavaScript, no build step, no external assets.
 
-- Pure HTML + CSS (<15 KiB combined), zero JavaScript, zero external CDNs.
-- Automatic light and dark themes via `prefers-color-scheme`.
-- Showcases production systems and links to architectural postmortems (`docs/hard-bugs.md`).
-
-## Local Preview
+## Local preview
 
 ```bash
 python3 -m http.server 8000
