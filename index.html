@@ -3,115 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>zerofd</title>
-  <meta name="description" content="Small tools and backend services in Python, Go, and JavaScript. London, UK.">
+  <title>zero — Systems &amp; Local ML</title>
+  <meta name="description" content="zero — C, Python, and local ML systems in London, UK.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
     <header>
-      <h1>zerofd</h1>
-      <p class="lead">Small tools, parsers, and backend services in Python, Go, and JavaScript. London, UK.</p>
+      <h1>zero</h1>
+      <p class="lead">London, UK — C, Python, and local ML systems.</p>
       <nav class="links" aria-label="Primary">
         <a href="https://github.com/zerofd">github.com/zerofd</a>
-        <a href="https://dockcheck.tier3claims.com">dockcheck.tier3claims.com</a>
       </nav>
     </header>
 
     <section aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Projects</h2>
+      <h2 id="projects-heading">Public projects</h2>
 
       <article class="project">
         <div class="project-head">
-          <span class="project-title">geo-rails</span>
-          <span class="project-links">
+          <h3 class="project-title">
+            <a href="https://github.com/zerofd/skydive-linux">skydive-linux</a>
+          </h3>
+          <div class="project-links">
+            <a href="https://github.com/zerofd/skydive-linux">source</a>
+          </div>
+        </div>
+        <p>Low-latency Wayland/wlroots computer-use daemon and stdio MCP server written in C and Python. Keeps a persistent Wayland process using a shared-memory capture buffer, <code>libturbojpeg</code>, and virtual pointer/keyboard protocols, paired with Hyprland IPC, opt-in AT-SPI2 inspection, and human-input yielding.</p>
+        <p class="stack">C · Python · Wayland/wlroots · libturbojpeg · MCP</p>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3 class="project-title">
+            <a href="https://github.com/zerofd/geo-rails">geo-rails</a>
+          </h3>
+          <div class="project-links">
             <a href="https://github.com/zerofd/geo-rails">source</a>
-          </span>
+          </div>
         </div>
-        <p>Pins raw photos to street coordinates without EXIF or metadata. Vision models propose leads while LightGlue/XFeat feature matching, multi-landmark pose resection, and close-in street-view checks gate every confirmed lock.</p>
-        <div class="metrics">Python, PyTorch (PLONK, GeoCLIP, StreetCLIP), LightGlue/XFeat</div>
+        <p>Pins raw photos to street coordinates without EXIF or metadata. Runs local intake forensics, OCR, and PyTorch priors (PLONK, GeoCLIP, StreetCLIP), then gates every confirmed pin through LightGlue/XFeat feature matching against street imagery, multi-landmark pose resection, or close-in street-view checks.</p>
+        <p class="stack">Python · PyTorch · LightGlue/XFeat · OpenCV · MCP</p>
       </article>
 
       <article class="project">
         <div class="project-head">
-          <span class="project-title">dockcheck</span>
-          <span class="project-links">
-            <a href="https://dockcheck.tier3claims.com">live</a>
-            <a href="https://github.com/zerofd/dockcheck">source</a>
-          </span>
+          <h3 class="project-title">
+            <a href="https://github.com/zerofd/voxbox-core">voxbox-core</a>
+          </h3>
+          <div class="project-links">
+            <a href="https://github.com/zerofd/voxbox-core">source</a>
+          </div>
         </div>
-        <p>Parcel, LTL, and 3PL carrier invoice auditor. Ships a Python FastAPI server with an append-only integer-cent SQLite ledger and a browser/edge JavaScript port checked against shared golden parity fixtures.</p>
-        <div class="metrics">Python (FastAPI, SQLite), Cloudflare Workers JS</div>
+        <p>CPU voice assistant daemon for Linux with terminal, web, and Android clients. Combines local streaming speech recognition, turn detection, interruption handling, streaming synthesis, and SQLite FTS5/vector memory over a WebSocket gateway.</p>
+        <p class="stack">Python · SQLite (FTS5/sqlite-vec) · CPU streaming STT/TTS · WebSocket</p>
       </article>
 
       <article class="project">
         <div class="project-head">
-          <span class="project-title">wa-agent-bridge</span>
-          <span class="project-links">
-            <a href="https://github.com/zerofd/wa-agent-bridge">source</a>
-          </span>
+          <h3 class="project-title">
+            <a href="https://github.com/zerofd/tfl-replay">tfl-replay</a>
+          </h3>
+          <div class="project-links">
+            <a href="https://zerofd.github.io/tfl-replay/">live demo</a>
+            <a href="https://github.com/zerofd/tfl-replay">source</a>
+          </div>
         </div>
-        <p>Self-hosted bridge for WhatsApp's "Message Yourself" chat. A Go daemon (<code>whatsmeow</code>) isolates self-chat across JID/LID identities and suppresses outbound echoes; a stdlib Python HTTP server handles replies, gated notifications, and cancellable subprocess tasks.</p>
-        <div class="metrics">Go, Python stdlib, SQLite, shared JSON Schema wire contract</div>
+        <p>Replay CLI and browsable archive of 198 Transport for London disruption snapshots across Tube, Overground, Elizabeth line, DLR, and National Rail. Queries what feeds reported for a station at a chosen time, detects contradictory step-free notices, and reports feed gaps explicitly.</p>
+        <p class="stack">Python 3.11+ stdlib · gzipped JSON archive · static HTML</p>
       </article>
-
-      <article class="project">
-        <div class="project-head">
-          <span class="project-title">llm-router</span>
-          <span class="project-links">
-            <a href="https://github.com/zerofd/llm-router">source</a>
-          </span>
-        </div>
-        <p>Stdlib-only router and bulk runner for OpenAI-compatible chat completion APIs. Supports ordered provider fallback chains, a serial pilot failure gate, reply validation retries, spend caps, and fsynced JSONL checkpoints for resumable runs.</p>
-        <div class="metrics">Python stdlib (CLI and library)</div>
-      </article>
-
-      <article class="project">
-        <div class="project-head">
-          <span class="project-title">reddit-rail</span>
-          <span class="project-links">
-            <a href="https://github.com/zerofd/reddit-rail">source</a>
-          </span>
-        </div>
-        <p>Command-line tool and stdio MCP server for searching Reddit and reading full comment trees without credentials. Fans out queries over the Arctic Shift archive and caches posts and comments locally in SQLite.</p>
-        <div class="metrics">Python stdlib, SQLite, stdio MCP</div>
-      </article>
-
-      <article class="project">
-        <div class="project-head">
-          <span class="project-title">tuff-edit</span>
-          <span class="project-links">
-            <a href="https://github.com/zerofd/tuff-edit">source</a>
-          </span>
-        </div>
-        <p>Video re-cutting pipeline built on Python, OpenCV, and <code>ffmpeg</code>. Extracts cut and beat timing from a reference clip, scores source windows with YuNet face or saliency tracking, splices speech hooks with ASS subtitles, and checks the rendered output.</p>
-        <div class="metrics">Python, OpenCV, ffmpeg</div>
-      </article>
-
-      <article class="project">
-        <div class="project-head">
-          <span class="project-title">trade-demo-engine</span>
-          <span class="project-links">
-            <a href="https://github.com/zerofd/trade-demo-engine">source</a>
-          </span>
-        </div>
-        <p>Dependency-free site auditor and static preview builder. Checks local business websites for broken HTTPS, missing mobile viewports, tap-to-call links, enquiry forms, and LocalBusiness schema, then compiles a self-contained HTML/CSS preview bundle.</p>
-        <div class="metrics">Python stdlib (CLI and library)</div>
-      </article>
-    </section>
-
-    <section aria-labelledby="notes-heading">
-      <h2 id="notes-heading">Technical Notes</h2>
-      <ul class="notes">
-        <li><a href="https://github.com/zerofd/dockcheck/blob/main/docs/ledger-and-parity.md"><code>dockcheck/docs/ledger-and-parity.md</code></a>: integer-cent SQLite triggers, tenant isolation, and Python/JS parity rules.</li>
-        <li><a href="https://github.com/zerofd/wa-agent-bridge#implementation-notes"><code>wa-agent-bridge</code></a>: WhatsApp LID self-chat filtering, pre-send echo suppression, and process-group job cancellation.</li>
-        <li><a href="https://github.com/zerofd/llm-router#design-notes"><code>llm-router</code></a>: cross-thread keep-alive socket reaping and append-only JSONL recovery.</li>
-        <li><a href="https://github.com/zerofd/reddit-rail/blob/main/docs/architecture.md"><code>reddit-rail/docs/architecture.md</code></a>: archive rate-limit pacing, SQLite corpus layout, and MCP stdio wiring.</li>
-      </ul>
     </section>
 
     <footer>
-      <p>MIT Licensed. Static HTML and CSS, no JavaScript, no tracking.</p>
+      <p>MIT Licensed · Static HTML and CSS · No JavaScript or tracking</p>
     </footer>
   </main>
 </body>
