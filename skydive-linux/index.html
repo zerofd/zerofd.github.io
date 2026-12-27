@@ -141,9 +141,9 @@
 
       <p>On Wayland, the usual advice is to go through xdg-desktop-portal and PipeWire. That makes sense for a human clicking "Share Screen" in OBS, but interactive portal dialogs get in the way of unattended background agents — and driving your live desktop session means fighting your own mouse cursor and clipboard.</p>
 
-      <p><code>skydive-linux</code> takes a simpler Unix path: spawn an isolated headless Sway compositor (<code>WLR_BACKENDS=headless</code>, <code>WLR_RENDERER=pixman</code>) with its own D-Bus, AT-SPI2 registry, and clipboard, then attach a single persistent 1,790-line C99 daemon (<a href="https://github.com/zerofd/skydive-linux/blob/main/native/skydive_wl.c"><code>native/skydive_wl.c</code></a>) that speaks <code>zwlr_screencopy_v1</code>, <code>zwlr_virtual_pointer_v1</code>, and <code>zwp_virtual_keyboard_v1</code> directly. Because the compositor is headless and self-contained, the same stack runs on macOS, GNOME, KDE, or headless Linux servers in one command:</p>
+      <p><code>skydive-linux</code> takes a simpler Unix path: spawn an isolated headless Sway compositor (<code>WLR_BACKENDS=headless</code>, <code>WLR_RENDERER=pixman</code>) with its own D-Bus, AT-SPI2 registry, and clipboard, then attach a single persistent 1,790-line C99 daemon (<a href="https://github.com/zerofd/skydive-linux/blob/main/native/skydive_wl.c"><code>native/skydive_wl.c</code></a>) that speaks <code>zwlr_screencopy_v1</code>, <code>zwlr_virtual_pointer_v1</code>, and <code>zwp_virtual_keyboard_v1</code> directly. Because the compositor is headless and self-contained, the same stack runs on Linux servers, GNOME, KDE, or macOS (via <code>linux/amd64</code> emulation on Apple Silicon) in one command:</p>
 
-<pre><code>docker run --rm ghcr.io/zerofd/skydive-linux</code></pre>
+<pre><code>docker run --rm --platform linux/amd64 ghcr.io/zerofd/skydive-linux</code></pre>
 
       <p>That container boots a private Sway seat (~33 ms), connects <code>skydive_wl</code>, captures a real JPEG frame, checks a 0-byte static <code>CAP_DIFF</code>, injects a virtual click and keypress, releases all held inputs, and exits 0 in under five seconds with zero host Wayland.</p>
 
@@ -178,7 +178,7 @@
       <h3>4. The odd-width 1277px CAP_DIFF UBSan bug</h3>
       <p><code>CAP_DIFF</code> scans 32-bit rows 8 bytes at a time to find the tight dirty bounding box — or return <strong>0 JPEG bytes</strong> when nothing changed. My first draft cast <code>cur_row + x</code> directly to <code>const uint64_t *</code>. On 1920-wide and 1280-wide outputs, row strides are multiples of 8 bytes, so x86-64 hid the undefined behavior. Testing an odd-width <code>1277px</code> output (stride <code>5,108</code> bytes) under <code>-fsanitize=address,undefined -fno-sanitize-recover=all</code> immediately tripped misaligned 8-byte loads on every odd row.</p>
 
-      <p>The fix in <a href="https://github.com/zerofd/skydive-linux/blob/main/native/skydive_wl.c#L1186-L1250"><code>scan_diff_row_bounds()</code> (L1186–L1250)</a> copies 8-byte words through <code>memcpy(&amp;cw, cur_row + (size_t)i * 8, 8)</code> — which GCC and Clang lower to a single unaligned load instruction on x86-64 with zero UB — and handles the trailing 4-byte odd pixel explicitly. The odd-width ASan/UBSan test runs on every CI push.</p>
+      <p>The fix in <a href="https://github.com/zerofd/skydive-linux/blob/main/native/skydive_wl.c#L1186-L1249"><code>scan_diff_row_bounds()</code> (L1186–L1249)</a> copies 8-byte words through <code>memcpy(&amp;cw, cur_row + (size_t)i * 8, 8)</code> — which GCC and Clang lower to a single unaligned load instruction on x86-64 with zero UB — and handles the trailing 4-byte odd pixel explicitly. The odd-width ASan/UBSan test runs on every CI push.</p>
 
       <h3>5. Never leaving stuck keys after a crash</h3>
       <p>Virtual Wayland input devices hold pressed state inside the compositor until a release event arrives. If a Python agent gets <code>SIGKILL</code>ed mid-drag or mid-<code>Ctrl+L</code>, the seat stays wedged with modifiers held down. <code>skydive_wl</code> records every pressed pointer button and evdev keycode in small fixed arrays; on stdin EOF, signal termination, or <code>RELEASE_ALL</code>, <a href="https://github.com/zerofd/skydive-linux/blob/main/native/skydive_wl.c#L318-L348"><code>release_all_inputs()</code> (L318–L348)</a> emits synthetic release events for every held input and runs <code>wl_display_roundtrip()</code> before exiting.</p>
@@ -318,8 +318,8 @@
 
       <p>Everything in this post — the 1,790-line C99 daemon, prebuilt x86_64 binaries with <code>SHA256SUMS.txt</code>, raw benchmark CSVs, and stdlib verifiers — is MIT-licensed in <a href="https://github.com/zerofd/skydive-linux"><code>zerofd/skydive-linux</code></a>:</p>
 
-<pre><code># Self-contained smoke test (macOS / GNOME / KDE / Linux)
-docker run --rm ghcr.io/zerofd/skydive-linux
+<pre><code># Self-contained smoke test (linux/amd64; works on Linux, GNOME, KDE, and macOS)
+docker run --rm --platform linux/amd64 ghcr.io/zerofd/skydive-linux
 
 # Verify every number in this post from the committed raw CSV (stdlib only)
 git clone https://github.com/zerofd/skydive-linux.git &amp;&amp; cd skydive-linux
