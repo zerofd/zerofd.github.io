@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640">
+<style>
+  text { font-family: "DejaVu Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .mono { font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace; }
+</style>
+<rect width="1200" height="640" fill="#0d1117" rx="12"/>
+<text x="36" y="44" fill="#f0f6fc" font-size="22" font-weight="700">skydive_wl (Headless Sway) vs grim vs Xvfb  —  Measured Latency (N=50)</text>
+<text x="36" y="68" fill="#8b949e" font-size="13" class="mono">Source: docs/benchmarks/skydive_vs_xvfb_raw.csv  ·  AMD Ryzen 5 5600  ·  Matched GTK3 scene  ·  Lower is better</text>
+<line x1="36" y1="84" x2="1164" y2="84" stroke="#30363d" stroke-width="1"/>
+<rect x="36" y="104" width="554" height="376" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="56" y="134" fill="#f0f6fc" font-size="16" font-weight="700">Full-Frame Capture @ 1920x1080 (ms)</text>
+<text x="56" y="154" fill="#8b949e" font-size="12" class="mono">Solid = p50  ·  Faint = p95  ·  N=50 steady-state</text>
+<text x="56" y="192.0" fill="#e6edf3" font-size="13" font-weight="600">skydive_wl CAP (Sway 165Hz)</text>
+<text x="570" y="192.0" fill="#8b949e" font-size="11" text-anchor="end" class="mono">90 ms CPU/50f</text>
+<rect x="56" y="200.0" width="339" height="18" rx="4" fill="#0d1117"/>
+<rect x="56" y="200.0" width="14.4" height="18" rx="4" fill="#3fb950" fill-opacity="0.28"/>
+<rect x="56" y="200.0" width="12.9" height="18" rx="4" fill="#3fb950"/>
+<text x="570" y="213.0" fill="#3fb950" font-size="12" font-weight="700" text-anchor="end" class="mono">5.99 ms (p95 6.65)</text>
+<text x="56" y="239.0" fill="#e6edf3" font-size="13" font-weight="600">skydive_wl CAP_DIFF (static)</text>
+<text x="570" y="239.0" fill="#8b949e" font-size="11" text-anchor="end" class="mono">0 bytes (50/50)</text>
+<rect x="56" y="247.0" width="339" height="18" rx="4" fill="#0d1117"/>
+<rect x="56" y="247.0" width="13.8" height="18" rx="4" fill="#56d364" fill-opacity="0.28"/>
+<rect x="56" y="247.0" width="13.0" height="18" rx="4" fill="#56d364"/>
+<text x="570" y="260.0" fill="#56d364" font-size="12" font-weight="700" text-anchor="end" class="mono">6.00 ms (p95 6.41)</text>
+<text x="56" y="286.0" fill="#e6edf3" font-size="13" font-weight="600">skydive_wl CAP (Sway 60Hz)</text>
+<text x="570" y="286.0" fill="#8b949e" font-size="11" text-anchor="end" class="mono">60Hz paced · 110 ms CPU</text>
+<rect x="56" y="294.0" width="339" height="18" rx="4" fill="#0d1117"/>
+<rect x="56" y="294.0" width="35.7" height="18" rx="4" fill="#58a6ff" fill-opacity="0.28"/>
+<rect x="56" y="294.0" width="34.6" height="18" rx="4" fill="#58a6ff"/>
+<text x="570" y="307.0" fill="#58a6ff" font-size="12" font-weight="700" text-anchor="end" class="mono">16.02 ms (p95 16.55)</text>
+<text x="56" y="333.0" fill="#e6edf3" font-size="13" font-weight="600">grim -t jpeg -q 75 (Sway 165Hz)</text>
+<text x="570" y="333.0" fill="#8b949e" font-size="11" text-anchor="end" class="mono">972 ms CPU/50f</text>
+<rect x="56" y="341.0" width="339" height="18" rx="4" fill="#0d1117"/>
+<rect x="56" y="341.0" width="55.8" height="18" rx="4" fill="#d29922" fill-opacity="0.28"/>
+<rect x="56" y="341.0" width="40.6" height="18" rx="4" fill="#d29922"/>
+<text x="570" y="354.0" fill="#d29922" font-size="12" font-weight="700" text-anchor="end" class="mono">18.82 ms (p95 25.86)</text>
+<text x="56" y="380.0" fill="#e6edf3" font-size="13" font-weight="600">Xvfb + ImageMagick import</text>
+<text x="570" y="380.0" fill="#8b949e" font-size="11" text-anchor="end" class="mono">3494 ms CPU/50f</text>
+<rect x="56" y="388.0" width="339" height="18" rx="4" fill="#0d1117"/>
+<rect x="56" y="388.0" width="128.8" height="18" rx="4" fill="#f0883e" fill-opacity="0.28"/>
+<rect x="56" y="388.0" width="108.1" height="18" rx="4" fill="#f0883e"/>
+<text x="570" y="401.0" fill="#f0883e" font-size="12" font-weight="700" text-anchor="end" class="mono">50.07 ms (p95 59.65)</text>
+<text x="56" y="427.0" fill="#e6edf3" font-size="13" font-weight="600">Xvfb + ffmpeg x11grab</text>
+<text x="570" y="427.0" fill="#8b949e" font-size="11" text-anchor="end" class="mono">4540 ms CPU/50f</text>
+<rect x="56" y="435.0" width="339" height="18" rx="4" fill="#0d1117"/>
+<rect x="56" y="435.0" width="322.9" height="18" rx="4" fill="#f85149" fill-opacity="0.28"/>
+<rect x="56" y="435.0" width="250.9" height="18" rx="4" fill="#f85149"/>
+<text x="570" y="448.0" fill="#f85149" font-size="12" font-weight="700" text-anchor="end" class="mono">116.24 ms (p95 149.56)</text>
+<rect x="610" y="104" width="554" height="376" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="630" y="134" fill="#f0f6fc" font-size="16" font-weight="700">Click -&gt; Redraw -&gt; Verified Pixel Change @ 1280x720</text>
+<text x="630" y="154" fill="#8b949e" font-size="12" class="mono">Moving target (0 cache hits)  ·  Solid = p50  ·  Faint = p95</text>
+<text x="630" y="192.0" fill="#e6edf3" font-size="13" font-weight="600">skydive_wl Click -&gt; Redraw (165Hz)</text>
+<text x="1144" y="192.0" fill="#8b949e" font-size="11" text-anchor="end" class="mono">183 ms CPU/50f</text>
+<rect x="630" y="200.0" width="339" height="18" rx="4" fill="#0d1117"/>
+<rect x="630" y="200.0" width="11.8" height="18" rx="4" fill="#3fb950" fill-opacity="0.28"/>
+<rect x="630" y="200.0" width="10.9" height="18" rx="4" fill="#3fb950"/>
+<text x="1144" y="213.0" fill="#3fb950" font-size="12" font-weight="700" text-anchor="end" class="mono">9.06 ms (p95 9.81)</text>
+<text x="630" y="262.5" fill="#e6edf3" font-size="13" font-weight="600">skydive_wl Click -&gt; Redraw (60Hz)</text>
+<text x="1144" y="262.5" fill="#8b949e" font-size="11" text-anchor="end" class="mono">183 ms CPU/50f</text>
+<rect x="630" y="270.5" width="339" height="18" rx="4" fill="#0d1117"/>
+<rect x="630" y="270.5" width="13.8" height="18" rx="4" fill="#58a6ff" fill-opacity="0.28"/>
+<rect x="630" y="270.5" width="11.5" height="18" rx="4" fill="#58a6ff"/>
+<text x="1144" y="283.5" fill="#58a6ff" font-size="12" font-weight="700" text-anchor="end" class="mono">9.60 ms (p95 11.49)</text>
+<text x="630" y="333.0" fill="#e6edf3" font-size="13" font-weight="600">Xvfb + xdotool + import</text>
+<text x="1144" y="333.0" fill="#8b949e" font-size="11" text-anchor="end" class="mono">16.3x slower · 1875 ms CPU</text>
+<rect x="630" y="341.0" width="339" height="18" rx="4" fill="#0d1117"/>
+<rect x="630" y="341.0" width="183.3" height="18" rx="4" fill="#f0883e" fill-opacity="0.28"/>
+<rect x="630" y="341.0" width="176.8" height="18" rx="4" fill="#f0883e"/>
+<text x="1144" y="354.0" fill="#f0883e" font-size="12" font-weight="700" text-anchor="end" class="mono">147.44 ms (p95 152.89)</text>
+<text x="630" y="403.5" fill="#e6edf3" font-size="13" font-weight="600">Xvfb + xdotool + ffmpeg x11grab</text>
+<text x="1144" y="403.5" fill="#8b949e" font-size="11" text-anchor="end" class="mono">29.3x slower · 3960 ms CPU</text>
+<rect x="630" y="411.5" width="339" height="18" rx="4" fill="#0d1117"/>
+<rect x="630" y="411.5" width="322.9" height="18" rx="4" fill="#f85149" fill-opacity="0.28"/>
+<rect x="630" y="411.5" width="318.7" height="18" rx="4" fill="#f85149"/>
+<text x="1144" y="424.5" fill="#f85149" font-size="12" font-weight="700" text-anchor="end" class="mono">265.86 ms (p95 269.30)</text>
+<rect x="36" y="498" width="268" height="114" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<rect x="36" y="498" width="268" height="4" rx="2" fill="#3fb950"/>
+<text x="52" y="524" fill="#8b949e" font-size="11" font-weight="700" class="mono">1080p CAPTURE SPEEDUP</text>
+<text x="52" y="560" fill="#3fb950" font-size="20" font-weight="700" class="mono">8.4x vs Xvfb import</text>
+<text x="52" y="590" fill="#c9d1d9" font-size="11.5" class="mono">5.99 ms vs 50.07 ms (3.1x vs grim)</text>
+<rect x="322" y="498" width="268" height="114" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<rect x="322" y="498" width="268" height="4" rx="2" fill="#58a6ff"/>
+<text x="338" y="524" fill="#8b949e" font-size="11" font-weight="700" class="mono">CLICK -&gt; VERIFIED REDRAW</text>
+<text x="338" y="560" fill="#58a6ff" font-size="20" font-weight="700" class="mono">16.3x faster E2E</text>
+<text x="338" y="590" fill="#c9d1d9" font-size="11.5" class="mono">9.06 ms vs 147.44 ms Xvfb+xdotool</text>
+<rect x="608" y="498" width="268" height="114" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<rect x="608" y="498" width="268" height="4" rx="2" fill="#56d364"/>
+<text x="624" y="524" fill="#8b949e" font-size="11" font-weight="700" class="mono">STATIC-SCREEN BYTES</text>
+<text x="624" y="560" fill="#56d364" font-size="20" font-weight="700" class="mono">0 bytes (CAP_DIFF)</text>
+<text x="624" y="590" fill="#c9d1d9" font-size="11.5" class="mono">vs 75,190 B Xvfb / 145,555 B grim</text>
+<rect x="894" y="498" width="268" height="114" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<rect x="894" y="498" width="268" height="4" rx="2" fill="#d29922"/>
+<text x="910" y="524" fill="#8b949e" font-size="11" font-weight="700" class="mono">CPU / 50 FRAMES (1080p)</text>
+<text x="910" y="560" fill="#d29922" font-size="20" font-weight="700" class="mono">39x lower CPU</text>
+<text x="910" y="590" fill="#c9d1d9" font-size="11.5" class="mono">90 vs 3494 ms · 720p 6.00/26.56 ms</text>
+</svg>
