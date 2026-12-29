@@ -35,26 +35,13 @@
         <p class="stack">C99 · Python · Wayland/wlroots · libturbojpeg · MCP</p>
       </article>
 
-      <article class="project" id="tfl-replay">
-        <div class="project-head">
-          <h3 class="project-title">
-            <a href="https://github.com/zerofd/tfl-replay">tfl-replay</a>
-          </h3>
-          <div class="project-links">
-            <a href="https://zerofd.github.io/tfl-replay/">live demo</a>
-            <a href="https://github.com/zerofd/tfl-replay">source</a>
-          </div>
-        </div>
-        <p>Replay CLI, continuously updating scheduled archive, and dual-dataset browsable explorer for Transport for London disruption feeds across Tube, Overground, Elizabeth line, DLR, and National Rail. Queries what feeds reported for a station at a chosen time, detects contradictory step-free notices, and reports feed gaps explicitly.</p>
-        <p class="stack">Python 3.11+ stdlib · gzipped JSON archive · static HTML</p>
-      </article>
-
       <article class="project" id="voxbox-core">
         <div class="project-head">
           <h3 class="project-title">
             <a href="https://github.com/zerofd/voxbox-core">voxbox-core</a>
           </h3>
           <div class="project-links">
+            <a href="voxbox-demo/">audio demo</a>
             <a href="https://github.com/zerofd/voxbox-core">source</a>
           </div>
         </div>
@@ -74,6 +61,20 @@
         <p>Pins raw photos to street coordinates without EXIF or metadata. Runs local intake forensics, OCR, and PyTorch priors (PLONK, GeoCLIP, StreetCLIP), then gates every confirmed pin through LightGlue/XFeat feature matching against street imagery, multi-landmark pose resection, or close-in street-view checks.</p>
         <p class="stack">Python · PyTorch · LightGlue/XFeat · OpenCV · MCP</p>
       </article>
+
+      <article class="project" id="tfl-replay">
+        <div class="project-head">
+          <h3 class="project-title">
+            <a href="https://github.com/zerofd/tfl-replay">tfl-replay</a>
+          </h3>
+          <div class="project-links">
+            <a href="https://zerofd.github.io/tfl-replay/">live demo</a>
+            <a href="https://github.com/zerofd/tfl-replay">source</a>
+          </div>
+        </div>
+        <p>Replay CLI, continuously updating scheduled archive, and dual-dataset browsable explorer for Transport for London disruption feeds across Tube, Overground, Elizabeth line, DLR, and National Rail. Queries what feeds reported for a station at a chosen time, detects contradictory step-free notices, and reports feed gaps explicitly.</p>
+        <p class="stack">Python 3.11+ stdlib · gzipped JSON archive · static HTML</p>
+      </article>
     </section>
 
     <section aria-labelledby="upstream-heading">
@@ -92,19 +93,17 @@
         <p class="stack">C · SQLite stats extension · merged</p>
       </article>
 
-      <article class="project" id="sqlite-vec-prs">
+      <article class="project" id="sqlite-vec-398">
         <div class="project-head">
           <h3 class="project-title">
-            <a href="https://github.com/asg017/sqlite-vec/pulls?q=is%3Apr+author%3Azerofd">asg017/sqlite-vec</a>
+            <a href="https://github.com/asg017/sqlite-vec/pull/398">asg017/sqlite-vec#398</a>
           </h3>
           <div class="project-links">
-            <a href="https://github.com/asg017/sqlite-vec/pull/397">#397</a>
-            <a href="https://github.com/asg017/sqlite-vec/pull/398">#398</a>
-            <a href="https://github.com/asg017/sqlite-vec/pull/399">#399</a>
+            <a href="https://github.com/asg017/sqlite-vec/pull/398">reviewed</a>
           </div>
         </div>
-        <p>C <code>vec0</code> bug fixes: <code>NULL</code> statement guard in chunk cleanup, blob handle leak and error propagation in metadata writes, and rejecting <code>OFFSET</code> on KNN queries.</p>
-        <p class="stack">C · SQLite vector extension · open</p>
+        <p>C <code>vec0</code> fix closing SQLite blob handles on error and propagating write failures in <code>vec0_write_metadata_value()</code>.</p>
+        <p class="stack">C · SQLite vector extension · reviewed</p>
       </article>
     </section>
 

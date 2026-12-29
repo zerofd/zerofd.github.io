@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>voxbox-core — CPU-Only Full-Duplex Barge-In Demo | zero</title>
+  <meta name="description" content="19-second audio and video capture of voxbox-core running CPU-only ONNX speech recognition, turn detection, Piper TTS, and sub-millisecond InterruptionFrame barge-in.">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    main { max-width: 74ch; }
+    .crumb {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .meta {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0 0 1rem;
+    }
+    .crumb a, .meta a, article a, footer a {
+      display: inline;
+      min-height: 0;
+      text-decoration: underline;
+      text-underline-offset: 0.16em;
+    }
+    figure {
+      margin: 1.25rem 0 1.5rem;
+    }
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #0d1117;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.75rem 0.9rem;
+    }
+    .metric-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin: 0 0 0.2rem;
+    }
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      background: var(--surface);
+      padding: 0.12em 0.34em;
+      border-radius: 3px;
+    }
+    article p {
+      margin: 0 0 1rem;
+      font-size: 0.96rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="crumb"><a href="../">&larr; zero</a> / voxbox-demo</div>
+    <header>
+      <h1>voxbox-core: CPU-Only Full-Duplex Barge-In Demo</h1>
+      <p class="meta">December 2026 · zero · <a href="https://github.com/zerofd/voxbox-core">github.com/zerofd/voxbox-core</a> · <a href="https://github.com/zerofd/voxbox-core/releases/download/v0.1.1/voxbox-bargein-demo.mp4">download mp4 (1.1 MB)</a></p>
+      <p class="lead">Unedited 19-second audio + HUD capture of <code>voxbox-core</code> running Silero v4 VAD, SmartTurn v3.2, Moonshine Tiny STT, and Piper ONNX TTS on CPU with zero CUDA GPU, interrupted mid-sentence via <code>InterruptionFrame</code>.</p>
+    </header>
+
+    <figure>
+      <video controls playsinline preload="metadata">
+        <source src="voxbox-bargein-demo.mp4" type="video/mp4">
+        <p>Your browser does not support HTML5 video. <a href="https://github.com/zerofd/voxbox-core/releases/download/v0.1.1/voxbox-bargein-demo.mp4">Download the MP4 directly</a>.</p>
+      </video>
+      <figcaption>Turn on sound to hear the mid-sentence cutoff. User speech (<code>en_US-lessac-medium</code>) interrupts assistant Piper output (<code>en_GB-alan-medium</code>); <code>FrameBus</code> preempts with <code>InterruptionFrame</code> (<code>SYSTEM_PRIORITY=10</code>), flushes 49 queued PCM frames in 0.090 ms, flips <code>AbortSignal</code>, and hands straight into Turn 2.</figcaption>
+    </figure>
+
+    <div class="metrics" aria-label="Measured run metrics">
+      <div class="metric">
+        <p class="metric-label">Peak Warm RSS</p>
+        <p class="metric-val">460.0 MB</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Barge-in Flush</p>
+        <p class="metric-val">0.090 ms (49 frames)</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Turn 2 EOU / STT</p>
+        <p class="metric-val">133 ms / 189 ms</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">Turn 2 Piper TTFA</p>
+        <p class="metric-val">146.6 ms</p>
+      </div>
+    </div>
+
+    <article>
+      <p><strong>What happens in this clip:</strong> Turn 1 finishes end-of-utterance detection in <code>145.2 ms</code> (<code>p=0.988</code>), transcribes locally in <code>269.3 ms</code>, and starts streaming Piper PCM audio at <code>314.4 ms</code> TTFA (70 frames queued). Mid-sentence, incoming user speech trips VAD and emits <code>InterruptionFrame</code>, dropping the remaining 49 queued audio frames in <code>0.090 ms</code> and setting <code>AbortSignal</code> so stale speech stops immediately. Turn 2 completes end-of-utterance in <code>133.1 ms</code>, transcribes in <code>189.0 ms</code>, and starts the one-sentence reply in <code>146.6 ms</code>.</p>
+      <p>See <a href="https://github.com/zerofd/voxbox-core/blob/main/DESIGN.md">DESIGN.md</a> for the <code>FrameBus</code> priority model, subprocess <code>sqlite-vec</code> isolation, and AnyIO teardown postmortem, or <a href="https://github.com/zerofd/voxbox-core/blob/main/bench/RESULTS.md">bench/RESULTS.md</a> for full CPU stack benchmarks.</p>
+    </article>
+
+    <footer>
+      <p><a href="../">&larr; Back to index</a> · <a href="https://github.com/zerofd/voxbox-core">Source on GitHub</a> · Static HTML and CSS · No JavaScript</p>
+    </footer>
+  </main>
+</body>
+</html>
