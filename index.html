@@ -49,19 +49,6 @@
         <p class="stack">Python 3.11+ stdlib · gzipped JSON archive · static HTML</p>
       </article>
 
-      <article class="project" id="geo-rails">
-        <div class="project-head">
-          <h3 class="project-title">
-            <a href="https://github.com/zerofd/geo-rails">geo-rails</a>
-          </h3>
-          <div class="project-links">
-            <a href="https://github.com/zerofd/geo-rails">source</a>
-          </div>
-        </div>
-        <p>Pins raw photos to street coordinates without EXIF or metadata. Runs local intake forensics, OCR, and PyTorch priors (PLONK, GeoCLIP, StreetCLIP), then gates every confirmed pin through LightGlue/XFeat feature matching against street imagery, multi-landmark pose resection, or close-in street-view checks.</p>
-        <p class="stack">Python · PyTorch · LightGlue/XFeat · OpenCV · MCP</p>
-      </article>
-
       <article class="project" id="voxbox-core">
         <div class="project-head">
           <h3 class="project-title">
@@ -75,17 +62,49 @@
         <p class="stack">Python · Kotlin · SQLite (FTS5/sqlite-vec) · CPU streaming STT/TTS · WebSocket</p>
       </article>
 
-      <article class="project" id="cutgrid">
+      <article class="project" id="geo-rails">
         <div class="project-head">
           <h3 class="project-title">
-            <a href="https://github.com/zerofd/cutgrid">cutgrid</a>
+            <a href="https://github.com/zerofd/geo-rails">geo-rails</a>
           </h3>
           <div class="project-links">
-            <a href="https://github.com/zerofd/cutgrid">source</a>
+            <a href="https://github.com/zerofd/geo-rails">source</a>
           </div>
         </div>
-        <p>Typed Python and FFmpeg video editing toolkit for beat-synced short-form edits. Combines deterministic timeline planning, bidirectional DIS optical-flow velocity curves, 5.1 center-channel dialogue isolation, and automated render/audio checks.</p>
-        <p class="stack">Python · FFmpeg · PyAV · OpenCV DIS optical flow · basedpyright</p>
+        <p>Pins raw photos to street coordinates without EXIF or metadata. Runs local intake forensics, OCR, and PyTorch priors (PLONK, GeoCLIP, StreetCLIP), then gates every confirmed pin through LightGlue/XFeat feature matching against street imagery, multi-landmark pose resection, or close-in street-view checks.</p>
+        <p class="stack">Python · PyTorch · LightGlue/XFeat · OpenCV · MCP</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="upstream-heading">
+      <h2 id="upstream-heading">Upstream</h2>
+
+      <article class="project" id="sqlean-180">
+        <div class="project-head">
+          <h3 class="project-title">
+            <a href="https://github.com/nalgeon/sqlean/pull/180">nalgeon/sqlean#180</a>
+          </h3>
+          <div class="project-links">
+            <a href="https://github.com/nalgeon/sqlean/pull/180">merged</a>
+          </div>
+        </div>
+        <p>C fix preserving <code>+Inf</code> in <code>var_remove()</code> when <code>m2</code> overflows instead of turning into <code>NaN</code>/<code>NULL</code>.</p>
+        <p class="stack">C · SQLite stats extension · merged</p>
+      </article>
+
+      <article class="project" id="sqlite-vec-prs">
+        <div class="project-head">
+          <h3 class="project-title">
+            <a href="https://github.com/asg017/sqlite-vec/pulls?q=is%3Apr+author%3Azerofd">asg017/sqlite-vec</a>
+          </h3>
+          <div class="project-links">
+            <a href="https://github.com/asg017/sqlite-vec/pull/397">#397</a>
+            <a href="https://github.com/asg017/sqlite-vec/pull/398">#398</a>
+            <a href="https://github.com/asg017/sqlite-vec/pull/399">#399</a>
+          </div>
+        </div>
+        <p>C <code>vec0</code> bug fixes: <code>NULL</code> statement guard in chunk cleanup, blob handle leak and error propagation in metadata writes, and rejecting <code>OFFSET</code> on KNN queries.</p>
+        <p class="stack">C · SQLite vector extension · open</p>
       </article>
     </section>
 
