@@ -4,25 +4,25 @@
   .mono { font-family: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace; }
 </style>
 <rect width="1200" height="640" fill="#0d1117" rx="12"/>
-<text x="36" y="44" fill="#f0f6fc" font-size="22" font-weight="700">skydive_wl (Headless Sway) vs grim vs Xvfb  —  Measured Latency (N=50)</text>
-<text x="36" y="68" fill="#8b949e" font-size="13" class="mono">Source: docs/benchmarks/skydive_vs_xvfb_raw.csv  ·  AMD Ryzen 5 5600  ·  Matched GTK3 scene  ·  Lower is better</text>
+<text x="36" y="44" fill="#f0f6fc" font-size="22" font-weight="700">seatbox_wl (Headless Sway) vs grim vs Xvfb  —  Measured Latency (N=50)</text>
+<text x="36" y="68" fill="#8b949e" font-size="13" class="mono">Source: docs/benchmarks/seatbox_vs_xvfb_raw.csv  ·  AMD Ryzen 5 5600  ·  Matched GTK3 scene  ·  Lower is better</text>
 <line x1="36" y1="84" x2="1164" y2="84" stroke="#30363d" stroke-width="1"/>
 <rect x="36" y="104" width="554" height="376" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
 <text x="56" y="134" fill="#f0f6fc" font-size="16" font-weight="700">Full-Frame Capture @ 1920x1080 (ms)</text>
 <text x="56" y="154" fill="#8b949e" font-size="12" class="mono">Solid = p50  ·  Faint = p95  ·  N=50 steady-state</text>
-<text x="56" y="192.0" fill="#e6edf3" font-size="13" font-weight="600">skydive_wl CAP (Sway 165Hz)</text>
+<text x="56" y="192.0" fill="#e6edf3" font-size="13" font-weight="600">seatbox_wl CAP (Sway 165Hz)</text>
 <text x="570" y="192.0" fill="#8b949e" font-size="11" text-anchor="end" class="mono">90 ms CPU/50f</text>
 <rect x="56" y="200.0" width="339" height="18" rx="4" fill="#0d1117"/>
 <rect x="56" y="200.0" width="14.4" height="18" rx="4" fill="#3fb950" fill-opacity="0.28"/>
 <rect x="56" y="200.0" width="12.9" height="18" rx="4" fill="#3fb950"/>
 <text x="570" y="213.0" fill="#3fb950" font-size="12" font-weight="700" text-anchor="end" class="mono">5.99 ms (p95 6.65)</text>
-<text x="56" y="239.0" fill="#e6edf3" font-size="13" font-weight="600">skydive_wl CAP_DIFF (static)</text>
+<text x="56" y="239.0" fill="#e6edf3" font-size="13" font-weight="600">seatbox_wl CAP_DIFF (static)</text>
 <text x="570" y="239.0" fill="#8b949e" font-size="11" text-anchor="end" class="mono">0 bytes (50/50)</text>
 <rect x="56" y="247.0" width="339" height="18" rx="4" fill="#0d1117"/>
 <rect x="56" y="247.0" width="13.8" height="18" rx="4" fill="#56d364" fill-opacity="0.28"/>
 <rect x="56" y="247.0" width="13.0" height="18" rx="4" fill="#56d364"/>
 <text x="570" y="260.0" fill="#56d364" font-size="12" font-weight="700" text-anchor="end" class="mono">6.00 ms (p95 6.41)</text>
-<text x="56" y="286.0" fill="#e6edf3" font-size="13" font-weight="600">skydive_wl CAP (Sway 60Hz)</text>
+<text x="56" y="286.0" fill="#e6edf3" font-size="13" font-weight="600">seatbox_wl CAP (Sway 60Hz)</text>
 <text x="570" y="286.0" fill="#8b949e" font-size="11" text-anchor="end" class="mono">60Hz paced · 110 ms CPU</text>
 <rect x="56" y="294.0" width="339" height="18" rx="4" fill="#0d1117"/>
 <rect x="56" y="294.0" width="35.7" height="18" rx="4" fill="#58a6ff" fill-opacity="0.28"/>
@@ -49,13 +49,13 @@
 <rect x="610" y="104" width="554" height="376" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
 <text x="630" y="134" fill="#f0f6fc" font-size="16" font-weight="700">Click -&gt; Redraw -&gt; Verified Pixel Change @ 1280x720</text>
 <text x="630" y="154" fill="#8b949e" font-size="12" class="mono">Moving target (0 cache hits)  ·  Solid = p50  ·  Faint = p95</text>
-<text x="630" y="192.0" fill="#e6edf3" font-size="13" font-weight="600">skydive_wl Click -&gt; Redraw (165Hz)</text>
+<text x="630" y="192.0" fill="#e6edf3" font-size="13" font-weight="600">seatbox_wl Click -&gt; Redraw (165Hz)</text>
 <text x="1144" y="192.0" fill="#8b949e" font-size="11" text-anchor="end" class="mono">183 ms CPU/50f</text>
 <rect x="630" y="200.0" width="339" height="18" rx="4" fill="#0d1117"/>
 <rect x="630" y="200.0" width="11.8" height="18" rx="4" fill="#3fb950" fill-opacity="0.28"/>
 <rect x="630" y="200.0" width="10.9" height="18" rx="4" fill="#3fb950"/>
 <text x="1144" y="213.0" fill="#3fb950" font-size="12" font-weight="700" text-anchor="end" class="mono">9.06 ms (p95 9.81)</text>
-<text x="630" y="262.5" fill="#e6edf3" font-size="13" font-weight="600">skydive_wl Click -&gt; Redraw (60Hz)</text>
+<text x="630" y="262.5" fill="#e6edf3" font-size="13" font-weight="600">seatbox_wl Click -&gt; Redraw (60Hz)</text>
 <text x="1144" y="262.5" fill="#8b949e" font-size="11" text-anchor="end" class="mono">183 ms CPU/50f</text>
 <rect x="630" y="270.5" width="339" height="18" rx="4" fill="#0d1117"/>
 <rect x="630" y="270.5" width="13.8" height="18" rx="4" fill="#58a6ff" fill-opacity="0.28"/>
