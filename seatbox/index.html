@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Driving Linux GUIs at 165 Hz in 1,790 Lines of C99 | zero</title>
-  <meta name="description" content="How seatbox replaces Xvfb + import/xdotool with a persistent C99 Wayland daemon, headless Sway seats, semantic routing, and 0-VLM procedure replay.">
+  <meta name="description" content="How seatbox replaces Xvfb + import/xdotool with a persistent C99 Wayland daemon, headless Sway seats, semantic routing, and 0-VLM procedure replay — benchmarked against grim, Xvfb CLI tools, and persistent C99 XShmGetImage + XTest.">
   <link rel="stylesheet" href="../style.css">
   <style>
     main { max-width: 74ch; }
@@ -133,23 +133,23 @@
     <header>
       <h1>Driving Linux GUIs at 165 Hz in 1,790 Lines of C99 (Without Touching Your Mouse)</h1>
       <p class="meta">December 2026 · zero · <a href="https://github.com/zerofd/seatbox">github.com/zerofd/seatbox</a></p>
-      <p class="lead">Shelling out to <code>Xvfb</code>, <code>import</code>, and <code>xdotool</code> was costing me ~150 ms per click-to-redraw loop. I replaced it with a small C99 Wayland daemon inside a headless Sway seat and a semantic router that replays verified traces at 0 VLM calls.</p>
+      <p class="lead">Shelling out to <code>Xvfb</code>, <code>import</code>, and <code>xdotool</code> was costing me ~160 ms per click-to-redraw loop. I replaced it with a standalone 1,790-line C99 Wayland daemon inside a headless Sway seat and an optional Python semantic router that replays verified traces at 0 VLM calls.</p>
     </header>
 
     <article>
-      <p>Most Linux computer-use containers still automate desktops like old CI scripts. They boot <code>Xvfb</code>, fork ImageMagick <code>import</code> or <code>ffmpeg x11grab</code> for every screenshot, then run <code>xdotool</code> and ship the frame straight to a vision model. On my Ryzen 5 5600, a single click-to-verified-pixel-change loop on <code>Xvfb + xdotool + import</code> hits <strong>147.44 ms</strong> at p50 and eats <strong>1,874.8 ms</strong> of CPU every 50 frames. You pay process-spawn overhead, an X11 pixel copy, and a full JPEG encode even when nothing on screen moved.</p>
+      <p>Most Linux computer-use containers still automate desktops like old CI scripts. They boot <code>Xvfb</code>, fork ImageMagick <code>import</code> or <code>ffmpeg x11grab</code> for every screenshot, then run <code>xdotool</code> and ship the frame straight to a vision model. On my Ryzen 5 5600, a single click-to-verified-pixel-change loop on <code>Xvfb + xdotool + import</code> hits <strong>161.89 ms</strong> at p50 and eats <strong>2,338.3 ms</strong> of CPU every 50 frames. You pay process-spawn overhead, an X11 pixel copy, and a full JPEG encode even when nothing on screen moved.</p>
 
       <p>On Wayland, the standard answer is xdg-desktop-portal plus PipeWire. That makes total sense when you click "Share Screen" in OBS. For an unattended background agent, interactive consent popups break the loop, and driving your live desktop means fighting the agent for your own mouse and clipboard.</p>
 
-      <p>What worked way better for me in <code>seatbox</code> was booting an isolated headless Sway compositor (<code>WLR_BACKENDS=headless</code>, <code>WLR_RENDERER=pixman</code>) with its own D-Bus, AT-SPI2 bus, and clipboard, then talking straight to wlroots from a 1,790-line C99 daemon (<a href="https://github.com/zerofd/seatbox/blob/main/native/seatbox_wl.c"><code>native/seatbox_wl.c</code></a>) using <code>zwlr_screencopy_v1</code>, <code>zwlr_virtual_pointer_v1</code>, and <code>zwp_virtual_keyboard_v1</code>. Because Sway runs headless inside the container, you don't need Wayland on your host at all. The same image runs on Linux servers, GNOME, KDE, or macOS (via <code>linux/amd64</code> emulation on Apple Silicon):</p>
+      <p>What worked way better for me in <code>seatbox</code> was booting an isolated headless Sway compositor (<code>WLR_BACKENDS=headless</code>, <code>WLR_RENDERER=pixman</code>) with its own D-Bus, AT-SPI2 bus, and clipboard, then talking straight to wlroots from a standalone 1,790-line C99 daemon (<a href="https://github.com/zerofd/seatbox/blob/main/native/seatbox_wl.c"><code>native/seatbox_wl.c</code></a>) using <code>zwlr_screencopy_v1</code>, <code>zwlr_virtual_pointer_v1</code>, and <code>zwp_virtual_keyboard_v1</code>. Because Sway runs headless inside the container, you don't need Wayland on your host at all. The same image runs on Linux servers, GNOME, KDE, or macOS (via <code>linux/amd64</code> emulation on Apple Silicon):</p>
 
 <pre><code>docker run --rm --platform linux/amd64 ghcr.io/zerofd/seatbox</code></pre>
 
-      <p>It boots a private Sway seat (~33 ms), connects <code>seatbox_wl</code>, captures a real JPEG, checks a 0-byte static <code>CAP_DIFF</code>, sends a virtual click and keypress, releases any held inputs, and exits 0 in under five seconds.</p>
+      <p>It boots a private Sway seat (~48 ms), launches a real native GTK3 Wayland window inside it, connects <code>seatbox_wl</code>, captures JPEG frames, checks a 0-byte static <code>CAP_DIFF</code>, clicks the live GTK3 button via virtual pointer, verifies both the app click callback and the live dirty-rect <code>CAP_DIFF</code> bounding box, releases any held inputs, and exits 0 in under five seconds.</p>
 
       <h2>Real Chromium, Shadow DOM, SQLite, and 0 VLM calls</h2>
 
-      <p>Fast screenshots only fix I/O lag. If you're still calling a VLM on every button click, capture speed barely matters. Seatbox's <code>ActionRouter</code> tries semantic adapters first: terminal/IPC, Chromium CDP DOM (piercing open Shadow DOM and controlled React-style inputs), and AT-SPI2. It only falls back to OCR or visual pointing when those come up empty. Once a semantic run passes verification, <code>TraceCompiler</code> turns it into a coordinate-free, secret-free <code>Procedure</code> that replays on new inputs with 0 VLM calls.</p>
+      <p>Fast screenshots only fix I/O lag. If you're still calling a VLM on every button click, capture speed barely matters. The C daemon itself has zero Python dependency (you can drive it over stdin/stdout from any language). On top of it, Seatbox's optional Python layer adds an MCP server and an <code>ActionRouter</code> that tries semantic adapters first: terminal/IPC, Chromium CDP DOM (piercing open Shadow DOM and controlled React-style inputs), and AT-SPI2. It only falls back to OCR or visual pointing when those come up empty. Once a semantic run passes verification, <code>TraceCompiler</code> turns it into a coordinate-free, secret-free <code>Procedure</code> that replays on new inputs with 0 VLM calls.</p>
 
       <figure>
         <img src="assets/seatbox-real-app-demo.gif" alt="Side-by-side capture of real Chromium running a controlled-state, Shadow DOM, and SQLite web app on headless Sway with seatbox versus Xvfb with import and xdotool">
@@ -183,12 +183,12 @@
       <h3>5. Never leaving stuck modifiers after a crash</h3>
       <p>Virtual Wayland input devices stay pressed inside the compositor until a release event shows up. If Python gets <code>SIGKILL</code>ed mid-drag or mid-<code>Ctrl+L</code>, your seat is stuck with Ctrl held down. <code>seatbox_wl</code> keeps every pressed pointer button and evdev code in small fixed arrays. On stdin EOF, signal exit, or <code>RELEASE_ALL</code>, <a href="https://github.com/zerofd/seatbox/blob/main/native/seatbox_wl.c#L318-L348"><code>release_all_inputs()</code> (L318–L348)</a> sends synthetic release events for everything still held and calls <code>wl_display_roundtrip()</code> before exiting.</p>
 
-      <h2>Head-to-head benchmarks: seatbox_wl vs grim vs Xvfb</h2>
+      <h2>Head-to-head benchmarks: seatbox_wl vs persistent XShmGetImage vs grim vs Xvfb</h2>
 
-      <p><a href="https://github.com/zerofd/seatbox/blob/main/benchmarks/bench_vs_xvfb.py"><code>benchmarks/bench_vs_xvfb.py</code></a> runs the same deterministic GTK3 window on Wayland (headless Sway at 165 Hz and 60 Hz) and X11 (<code>Xvfb -screen 0 WxHx24</code>) for <code>N=50</code> steady-state samples per stack after warmup. All 800 raw samples are committed in <a href="https://github.com/zerofd/seatbox/blob/main/docs/benchmarks/seatbox_vs_xvfb_raw.csv"><code>docs/benchmarks/seatbox_vs_xvfb_raw.csv</code></a>, and a stdlib-only script (<a href="https://github.com/zerofd/seatbox/blob/main/scripts/verify_benchmarks.py"><code>scripts/verify_benchmarks.py</code></a>) checks the CSV against <code>README.md</code> in CI and verifies every number below via <code>--blog</code>. Note that the X11 rows test stock shell tools (<code>import</code>, <code>ffmpeg</code>, <code>xdotool</code>) since that's what common Linux agent containers ship, not a custom persistent <code>XShmGetImage</code> C daemon.</p>
+      <p><a href="https://github.com/zerofd/seatbox/blob/main/benchmarks/bench_vs_xvfb.py"><code>benchmarks/bench_vs_xvfb.py</code></a> runs the same deterministic GTK3 window on Wayland (headless Sway at 165 Hz and 60 Hz) and X11 (<code>Xvfb -screen 0 WxHx24</code>) for <code>N=50</code> steady-state samples per stack after warmup. To keep the comparison honest beyond shell-out tools (<code>import</code>, <code>ffmpeg</code>, <code>xdotool</code>), it also compiles and benchmarks a persistent C99 X11 steelman (<a href="https://github.com/zerofd/seatbox/blob/main/benchmarks/xshm_bench.c"><code>benchmarks/xshm_bench.c</code></a>) using persistent <code>XShmGetImage</code>, <code>libturbojpeg</code>, and <code>XTest</code> over stdin/stdout. All 950 raw samples are committed in <a href="https://github.com/zerofd/seatbox/blob/main/docs/benchmarks/seatbox_vs_xvfb_raw.csv"><code>docs/benchmarks/seatbox_vs_xvfb_raw.csv</code></a>, and <a href="https://github.com/zerofd/seatbox/blob/main/scripts/verify_benchmarks.py"><code>scripts/verify_benchmarks.py</code></a> checks every number below verbatim.</p>
 
       <figure>
-        <img src="assets/seatbox-vs-xvfb-chart.png" alt="Measured p50 and p95 latency comparison of seatbox_wl, grim, Xvfb + import, and Xvfb + ffmpeg x11grab across 1920x1080 capture and 1280x720 click-to-redraw">
+        <img src="assets/seatbox-vs-xvfb-chart.png" alt="Measured p50 and p95 latency comparison of seatbox_wl, persistent XShmGetImage, grim, Xvfb + import, and Xvfb + ffmpeg x11grab across 1920x1080 capture and 1280x720 click-to-redraw">
         <figcaption>Generated directly from <code>seatbox_vs_xvfb_raw.csv</code> on AMD Ryzen 5 5600 (6C/12T). Left: 1920&times;1080 full-frame and static-diff capture. Right: 1280&times;720 moving-target click &rarr; redraw &rarr; verified pixel change (0% cache hits).</figcaption>
       </figure>
 
@@ -206,109 +206,128 @@
             </tr>
           </thead>
           <tbody>
-            <tr class="hi">
+            <tr>
               <td>1080p capture</td>
-              <td>seatbox_wl CAP (165Hz)</td>
-              <td class="num">5.99 ms</td>
-              <td class="num">6.65 ms</td>
-              <td class="num">112,859</td>
-              <td class="num">77.2 MB</td>
-              <td class="num">90.0 ms</td>
+              <td>Xvfb + XShmGetImage (C99)</td>
+              <td class="num">5.36 ms</td>
+              <td class="num">7.66 ms</td>
+              <td class="num">112,493</td>
+              <td class="num">72.1 MB</td>
+              <td class="num">250.0 ms</td>
             </tr>
             <tr class="hi">
               <td>1080p static diff</td>
               <td>seatbox_wl CAP_DIFF (165Hz)</td>
-              <td class="num">6.00 ms</td>
+              <td class="num">5.99 ms</td>
               <td class="num">6.41 ms</td>
               <td class="num">0</td>
-              <td class="num">85.1 MB</td>
-              <td class="num">60.0 ms</td>
+              <td class="num">84.8 MB</td>
+              <td class="num">40.0 ms</td>
+            </tr>
+            <tr class="hi">
+              <td>1080p capture</td>
+              <td>seatbox_wl CAP (165Hz)</td>
+              <td class="num">6.04 ms</td>
+              <td class="num">6.98 ms</td>
+              <td class="num">112,397</td>
+              <td class="num">76.9 MB</td>
+              <td class="num">90.0 ms</td>
             </tr>
             <tr>
               <td>1080p capture</td>
               <td>seatbox_wl CAP (60Hz)</td>
-              <td class="num">16.02 ms</td>
-              <td class="num">16.55 ms</td>
-              <td class="num">112,859</td>
-              <td class="num">77.2 MB</td>
-              <td class="num">110.0 ms</td>
+              <td class="num">16.15 ms</td>
+              <td class="num">18.25 ms</td>
+              <td class="num">112,397</td>
+              <td class="num">76.8 MB</td>
+              <td class="num">180.0 ms</td>
             </tr>
             <tr>
               <td>1080p capture</td>
               <td>grim -t jpeg -q 75 (165Hz)</td>
-              <td class="num">18.82 ms</td>
-              <td class="num">25.86 ms</td>
-              <td class="num">145,555</td>
-              <td class="num">49.2 MB</td>
-              <td class="num">972.3 ms</td>
+              <td class="num">17.88 ms</td>
+              <td class="num">20.10 ms</td>
+              <td class="num">145,098</td>
+              <td class="num">48.9 MB</td>
+              <td class="num">927.8 ms</td>
             </tr>
             <tr>
               <td>1080p capture</td>
               <td>Xvfb + import (JPEG q75)</td>
-              <td class="num">50.07 ms</td>
-              <td class="num">59.65 ms</td>
-              <td class="num">75,190</td>
-              <td class="num">54.1 MB</td>
-              <td class="num">3,493.8 ms</td>
+              <td class="num">73.54 ms</td>
+              <td class="num">99.50 ms</td>
+              <td class="num">74,639</td>
+              <td class="num">54.9 MB</td>
+              <td class="num">4,558.6 ms</td>
             </tr>
             <tr>
               <td>1080p capture</td>
               <td>Xvfb + ffmpeg x11grab</td>
-              <td class="num">116.24 ms</td>
-              <td class="num">149.56 ms</td>
-              <td class="num">118,482</td>
-              <td class="num">54.1 MB</td>
-              <td class="num">4,539.8 ms</td>
+              <td class="num">122.22 ms</td>
+              <td class="num">133.87 ms</td>
+              <td class="num">117,993</td>
+              <td class="num">54.9 MB</td>
+              <td class="num">4,911.8 ms</td>
+            </tr>
+            <tr class="hi">
+              <td>720p click E2E</td>
+              <td>seatbox_wl (Sway 60Hz)</td>
+              <td class="num">8.79 ms</td>
+              <td class="num">10.56 ms</td>
+              <td class="num">15,638</td>
+              <td class="num">50.2 MB</td>
+              <td class="num">182.7 ms</td>
             </tr>
             <tr class="hi">
               <td>720p click E2E</td>
               <td>seatbox_wl (Sway 165Hz)</td>
-              <td class="num">9.06 ms</td>
-              <td class="num">9.81 ms</td>
+              <td class="num">9.52 ms</td>
+              <td class="num">10.93 ms</td>
               <td class="num">15,638</td>
-              <td class="num">50.7 MB</td>
-              <td class="num">182.7 ms</td>
+              <td class="num">50.4 MB</td>
+              <td class="num">201.9 ms</td>
             </tr>
             <tr>
               <td>720p click E2E</td>
-              <td>seatbox_wl (Sway 60Hz)</td>
-              <td class="num">9.60 ms</td>
-              <td class="num">11.49 ms</td>
+              <td>Xvfb + XTest + XShm (C99)</td>
+              <td class="num">23.02 ms</td>
+              <td class="num">24.70 ms</td>
               <td class="num">15,638</td>
-              <td class="num">50.7 MB</td>
-              <td class="num">182.7 ms</td>
+              <td class="num">62.0 MB</td>
+              <td class="num">298.1 ms</td>
             </tr>
             <tr>
               <td>720p click E2E</td>
               <td>Xvfb + xdotool + import</td>
-              <td class="num">147.44 ms</td>
-              <td class="num">152.89 ms</td>
+              <td class="num">161.89 ms</td>
+              <td class="num">173.21 ms</td>
               <td class="num">6,218</td>
-              <td class="num">51.7 MB</td>
-              <td class="num">1,874.8 ms</td>
+              <td class="num">51.4 MB</td>
+              <td class="num">2,338.3 ms</td>
             </tr>
             <tr>
               <td>720p click E2E</td>
               <td>Xvfb + xdotool + ffmpeg</td>
-              <td class="num">265.86 ms</td>
-              <td class="num">269.30 ms</td>
+              <td class="num">285.42 ms</td>
+              <td class="num">337.74 ms</td>
               <td class="num">12,200</td>
-              <td class="num">51.7 MB</td>
-              <td class="num">3,960.3 ms</td>
+              <td class="num">51.2 MB</td>
+              <td class="num">4,868.6 ms</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="callout">
-        <p><strong>Why is 1080p <code>seatbox_wl CAP</code> the same wall time as 720p (~6.00 ms)?</strong> Two things happen at once. The static scene hits <code>JpegCache</code> right after <code>memcmp()</code> (~0.3 ms), and <code>zwlr_screencopy_v1</code> paces capture to Sway's 165 Hz frame interval (6.06 ms). Drop Sway to 60 Hz and wall time tracks 16.02 ms (~16.67 ms/frame). On a moving scene with 0% cache hits (the <code>720p click E2E</code> rows above), CPU climbs from 40.0 ms (720p static <code>CAP</code> in the raw CSV) to 182.7 ms per 50 frames, which is still 10&times; less CPU and 16.3&times; faster than <code>Xvfb + xdotool + import</code>.</p>
+        <p><strong>Honest reading of persistent <code>XShmGetImage</code> vs <code>seatbox_wl</code>:</strong> Because <code>Xvfb</code> has no compositor frame pacing, a persistent C99 <code>XShmGetImage + libturbojpeg</code> daemon grabs raw unpaced static frames faster than Sway's 165 Hz frame interval (<code>2.54 ms</code> vs <code>6.10 ms</code> at 720p in the raw CSV; <code>5.36 ms</code> vs <code>6.04 ms</code> at 1080p). Where <code>seatbox_wl</code> wins back ground is CPU/bandwidth on static screens (<code>CAP_DIFF</code> emits <strong>0 bytes</strong> at <strong>6.2&times; less CPU</strong>: <code>40.0 ms</code> vs <code>250.0 ms</code>) and real end-to-end interaction: on live <strong>click &rarr; GTK3 redraw &rarr; verified pixel change</strong> with 0% cache hits, <code>seatbox_wl</code> is still <strong>2.4&times; faster</strong> than persistent C99 <code>Xvfb + XTest + XShm</code> (<code>9.52 ms</code> vs <code>23.02 ms</code>) and <strong>17.0&times; faster</strong> than stock <code>Xvfb + xdotool + import</code> (<code>161.89 ms</code>), because Wayland frame callbacks present immediately while GTK3's X11 frame clock ticks on a ~16.7 ms cadence under <code>Xvfb</code>.</p>
       </div>
 
       <h2>Where Seatbox loses or ties</h2>
 
       <ul>
-        <li><strong>VLM latency still dominates visual fallback:</strong> Saving 140 ms on capture and clicks helps tight loops and replay, but any step that hits a vision model (~300–500 ms locally on consumer GPUs in informal local runs, or 1–3 s over a cloud API) is still bottlenecked by inference. Semantic adapters and 0-VLM compiled procedures do the real work there.</li>
-        <li><strong>Higher idle RAM at 1080p:</strong> Persistent SHM, previous-frame diff, and JPEG cache buffers put <code>Sway + seatbox_wl</code> at <code>77.2–85.1 MB</code> RSS at 1080p vs <code>54.1 MB</code> for idle <code>Xvfb</code> (where capture tools exit after every frame).</li>
+        <li><strong>Raw unpaced static capture on X11:</strong> If you only need raw unpaced full-frame screenshots of X11 apps and write a custom persistent <code>XShmGetImage</code> C daemon, X11 wins raw static grab wall time (<code>2.54 ms</code> at 720p, <code>5.36 ms</code> at 1080p). Seatbox's edge is Wayland-native apps/HiDPI, <code>0 B</code> static <code>CAP_DIFF</code>, faster click-to-redraw latency (<code>9.52 ms</code> vs <code>23.02 ms</code>), and semantic routing.</li>
+        <li><strong>VLM latency still dominates visual fallback:</strong> Saving 150 ms on capture and clicks helps tight loops and replay, but any step that hits a vision model (~300–500 ms locally on consumer GPUs in informal local runs, or 1–3 s over a cloud API) is still bottlenecked by inference. Semantic adapters and 0-VLM compiled procedures do the real work there.</li>
+        <li><strong>Higher idle RAM at 1080p:</strong> Persistent SHM, previous-frame diff, and JPEG cache buffers put <code>Sway + seatbox_wl</code> at <code>76.9–84.8 MB</code> RSS at 1080p vs <code>54.9 MB</code> for idle <code>Xvfb</code> (and <code>72.1 MB</code> for <code>Xvfb + XShmGetImage</code>).</li>
         <li><strong>Live GNOME Mutter and KDE KWin desktops:</strong> Neither Mutter nor KWin exposes wlroots screencopy or virtual-input protocols. On GNOME, KDE, or macOS, run Seatbox inside its headless Sway seat (native or via Docker) instead of trying to attach to your host compositor.</li>
         <li><strong>Pure web scraping or X11-only legacy apps:</strong> If you only automate Chromium with no native Linux apps or human baton handoff, just use Playwright directly. If a legacy app refuses Wayland and XWayland, stick with <code>Xvfb</code>.</li>
         <li><strong>Isolation boundary:</strong> A headless Sway seat isolates display, D-Bus/AT-SPI2, and clipboard under your current Unix user. It isn't a kernel sandbox. Wrap seats in Docker or user namespaces if you're running untrusted workloads.</li>
@@ -316,9 +335,9 @@
 
       <h2>Try it or audit the numbers</h2>
 
-      <p>The 1,790-line C99 daemon, prebuilt x86_64 binaries with <code>SHA256SUMS.txt</code>, raw benchmark CSVs, and stdlib verifiers are all MIT-licensed in <a href="https://github.com/zerofd/seatbox"><code>zerofd/seatbox</code></a>:</p>
+      <p>The 1,790-line C99 daemon, persistent XShm benchmark, prebuilt x86_64 binaries with <code>SHA256SUMS.txt</code>, raw benchmark CSVs, and stdlib verifiers are all MIT-licensed in <a href="https://github.com/zerofd/seatbox"><code>zerofd/seatbox</code></a>:</p>
 
-<pre><code># Self-contained smoke test (linux/amd64; works on Linux, GNOME, KDE, and macOS)
+<pre><code># Self-contained GTK3 + Sway smoke test (linux/amd64; works on Linux, GNOME, KDE, and macOS)
 docker run --rm --platform linux/amd64 ghcr.io/zerofd/seatbox
 
 # Verify every number in this post from the committed raw CSV (stdlib only)
